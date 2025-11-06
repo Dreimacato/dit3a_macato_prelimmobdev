@@ -1,9 +1,10 @@
 import 'package:dit3a_macato_prelim/home.dart';
+import 'package:dit3a_macato_prelim/register.dart';
 import 'package:flutter/material.dart';
 
 class loginpage extends StatelessWidget {
-  const loginpage({super.key});
-
+  loginpage({super.key});
+  final txtfldcontroller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,6 +44,8 @@ class loginpage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: TextField(
+                controller: txtfldcontroller,
+                obscureText: true,
                 decoration: InputDecoration(
                   prefixIcon: Icon(Icons.lock),
                   enabledBorder: OutlineInputBorder(
@@ -59,7 +62,14 @@ class loginpage extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.only(right: 20.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [Text('forget password?')],
+              ),
+            ),
+            SizedBox(height: 40),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: ElevatedButton(
@@ -76,17 +86,23 @@ class loginpage extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Text(
-                    'Log in',
+                    'Sign In',
                     style: TextStyle(fontSize: 20, color: Colors.green),
                   ),
                 ),
               ),
             ),
+
             SizedBox(height: 15),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => registerpage()),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   side: BorderSide(color: Colors.black),
                   backgroundColor: Colors.black,
@@ -99,6 +115,35 @@ class loginpage extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+            SizedBox(height: 30),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 30),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Divider(color: Colors.grey[300], thickness: 3),
+                  ),
+                  Text(
+                    'or login in with',
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                  Expanded(
+                    child: Divider(color: Colors.grey[300], thickness: 3),
+                  ),
+                ],
+              ),
+            ),
+            Row(
+              children: [
+                Container(
+                  child: Image.asset(
+                    'assets/logo/glogo.png',
+                    width: 50,
+                    height: 50,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
