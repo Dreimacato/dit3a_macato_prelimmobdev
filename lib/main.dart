@@ -1,4 +1,4 @@
-import 'package:dit3a_macato_prelim/login.dart';
+import 'package:dit3a_macato_prelim/authorize/login.dart';
 import 'package:flutter/material.dart';
 
 void main() {
